@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ganesha's Refreshment · Parsi, Goan &amp; Continental food in Matheran</title>
+  <meta name="description" content="Family-run cafe and kitchen in Matheran: all-day breakfast, homely Parsi and Goan mains on pre-order, and homemade cakes. Open daily 9 AM to 10 PM.">
+  <!-- Concept preview: keep noindex until the owners approve the site -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#2D4A3E">
+  <script>document.documentElement.classList.add('js')</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --color-cream: #FAF6F0;
+      --color-oat: #F1E9DC;
+      --color-forest: #2D4A3E;
+      --color-forest-deep: #1F362D;
+      --color-moss: #DCE5D7;
+      --color-spice: #C4623D;
+      --color-spice-deep: #A64B2B;
+      --color-ink: #2B2118;
+      --font-serif: "Lora", Georgia, serif;
+      --font-sans: "DM Sans", system-ui, sans-serif;
+    }
+    @layer base {
+      body { @apply bg-cream text-ink font-sans antialiased overflow-x-clip; }
+      h1, h2, h3 { @apply font-serif; }
+      :focus-visible { @apply outline-2 outline-offset-2 outline-spice-deep; }
+    }
+    .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
+    .js .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+    .leader { flex: 1; border-bottom: 1px dotted color-mix(in srgb, var(--color-ink) 30%, transparent); margin: 0 .5rem .3rem; min-width: 1rem; }
+    .tab[aria-selected="true"] { @apply bg-forest text-cream border-forest; }
+  </style>
+</head>
+<body>
+
+  <!-- Concept preview strip: remove once Santosh & Sneha approve -->
+  <div class="bg-ink text-cream/90 text-[12px] sm:text-xs text-center px-4 py-2 leading-snug">
+    Concept preview made for Ganesha's Refreshment · menu from the cafe's own menu cards · not the official website yet
+  </div>
+
+  <!-- Navbar -->
+  <header id="top" class="sticky top-0 z-40 bg-cream/90 backdrop-blur border-b border-ink/10">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2" aria-label="Main">
+      <a href="#top" class="flex items-baseline gap-1.5 shrink-0">
+        <span class="font-serif italic font-semibold text-[1.4rem] sm:text-2xl text-forest">Ganesha's</span>
+        <span class="text-[10px] sm:text-[11px] tracking-[.16em] sm:tracking-[.2em] uppercase text-ink/70">Refreshment</span>
+      </a>
+      <ul class="hidden md:flex items-center gap-7 text-[15px] font-medium">
+        <li><a href="#menu" class="hover:text-spice-deep">Menu</a></li>
+        <li><a href="#menu" data-tab="cakes" class="hover:text-spice-deep">Pre-Order Cakes</a></li>
+        <li><a href="#reviews" class="hover:text-spice-deep">Reviews</a></li>
+        <li><a href="#visit" class="hover:text-spice-deep">Visit Us</a></li>
+      </ul>
+      <div class="flex items-center gap-1">
+        <a data-wa="Hi! I'd like to place an order." href="#" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-1.5 rounded-full bg-forest text-cream px-3.5 sm:px-4 py-2 text-sm font-semibold hover:bg-forest-deep">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>
+          <span class="hidden sm:inline">WhatsApp Order</span><span class="sm:hidden">Order</span>
+        </a>
+        <button id="menuBtn" class="md:hidden p-2 -mr-2 rounded-lg" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+    <!-- Mobile drawer -->
+    <div id="drawer" class="md:hidden hidden border-t border-ink/10 bg-cream">
+      <ul class="px-4 py-3 text-lg font-serif">
+        <li><a href="#menu" class="block py-3 border-b border-ink/10">Menu</a></li>
+        <li><a href="#menu" data-tab="cakes" class="block py-3 border-b border-ink/10">Pre-Order Cakes</a></li>
+        <li><a href="#reviews" class="block py-3 border-b border-ink/10">Reviews</a></li>
+        <li><a href="#visit" class="block py-3">Visit Us</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-12 md:pt-16 md:pb-20 grid md:grid-cols-[1.05fr_1fr] gap-10 md:gap-14 items-center">
+      <div class="reveal">
+        <p class="inline-flex flex-wrap items-center gap-x-2 rounded-full bg-moss text-forest text-[13px] font-semibold px-3.5 py-1.5">
+          <span id="ratingBadge" hidden></span>
+          <span>Family-run</span><span aria-hidden="true">•</span><span>MG Road, Matheran</span>
+        </p>
+        <h1 class="mt-5 text-[2.35rem] leading-[1.08] sm:text-5xl lg:text-[3.6rem] font-semibold text-forest-deep">
+          Homely Parsi &amp; Goan food in the heart of <em class="text-spice-deep">Matheran</em>
+        </h1>
+        <p class="mt-5 text-[17px] leading-relaxed text-ink/80 max-w-xl">
+          Tucked just 3–4 minutes from the main market. Enjoy comforting all-day snacks, signature cakes, and
+          pre-ordered homemade feasts cooked with love by Santosh &amp; Sneha.
+        </p>
+        <div class="mt-7 flex flex-col sm:flex-row gap-3">
+          <a href="#menu" class="inline-flex justify-center items-center rounded-full bg-spice-deep text-white px-6 py-3.5 font-semibold hover:bg-[#8f3f23]">Explore Menu</a>
+          <a data-wa="Hi Ganesha's Refreshment! I'd like to pre-order a meal." href="#" target="_blank" rel="noopener"
+             class="inline-flex justify-center items-center gap-2 rounded-full border-2 border-forest text-forest px-6 py-3 font-semibold hover:bg-forest hover:text-cream">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>
+            Pre-Order on WhatsApp
+          </a>
+        </div>
+        <dl class="mt-8 grid grid-cols-3 gap-3 max-w-md text-sm">
+          <div><dt class="text-ink/60">Open daily</dt><dd class="font-semibold">9 AM – 10 PM</dd></div>
+          <div><dt class="text-ink/60">Kitchen</dt><dd class="font-semibold">Parsi · Goan</dd></div>
+          <div><dt class="text-ink/60">Bakery</dt><dd class="font-semibold">Homemade cakes</dd></div>
+        </dl>
+      </div>
+      <figure class="reveal relative">
+        <div class="absolute -inset-3 sm:-inset-4 rounded-[2rem] bg-moss -rotate-2" aria-hidden="true"></div>
+        <img src="assets/hero-illustration.webp" width="765" height="671"
+             alt="Illustration of Ganesha's Refreshment: a green-walled cafe with menu boards, under tall trees in Matheran"
+             class="relative w-full rounded-[1.6rem] shadow-xl shadow-forest/20 object-cover aspect-[765/671]">
+        <figcaption class="absolute left-4 bottom-4 rounded-xl bg-cream/95 px-3.5 py-2 text-[13px] shadow">
+          <span class="font-semibold text-forest">Under the trees on MG Road</span><br>
+          <span class="text-ink/70">Walk in for breakfast, coffee &amp; cake</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- Notice strip -->
+    <section class="px-4 sm:px-6">
+      <div class="reveal max-w-6xl mx-auto rounded-2xl border border-spice/30 bg-[#FBEDE4] px-5 py-4 sm:px-7 sm:py-5 flex gap-4 items-start">
+        <svg class="w-6 h-6 shrink-0 text-spice-deep mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <p class="text-[15px] leading-relaxed">
+          <strong>Walk in anytime</strong> for snacks, omelettes, coffee &amp; cakes! For <strong>lunch &amp; dinner mains</strong>
+          (like Chicken Dhansak or White Pepper Chicken), please
+          <a data-wa="Hi! I'd like to pre-order lunch/dinner." href="#" target="_blank" rel="noopener" class="font-semibold text-spice-deep underline underline-offset-2">pre-order on WhatsApp</a>
+          a few hours or a day in advance so we can cook it fresh for you.
+        </p>
+      </div>
+    </section>
+
+    <!-- Menu -->
+    <section id="menu" class="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-6 md:pt-24">
+      <div class="reveal max-w-2xl">
+        <p class="text-sm font-semibold tracking-[.18em] uppercase text-spice-deep">The menu</p>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-semibold text-forest-deep">Breakfast all day, Parsi feasts on order, cakes for every occasion</h2>
+      </div>
+
+      <div class="reveal mt-8 -mx-4 px-4 overflow-x-auto [scrollbar-width:none]">
+        <div role="tablist" aria-label="Menu sections" class="flex gap-2 w-max">
+          <button role="tab" class="tab rounded-full border border-ink/20 px-4 py-2.5 text-[15px] font-semibold whitespace-nowrap" id="tab-breakfast" aria-controls="panel" data-id="breakfast">All-Day Snacks &amp; Breakfast</button>
+          <button role="tab" class="tab rounded-full border border-ink/20 px-4 py-2.5 text-[15px] font-semibold whitespace-nowrap" id="tab-mains" aria-controls="panel" data-id="mains">Signature Mains</button>
+          <button role="tab" class="tab rounded-full border border-ink/20 px-4 py-2.5 text-[15px] font-semibold whitespace-nowrap" id="tab-cakes" aria-controls="panel" data-id="cakes">Bakery &amp; Desserts</button>
+        </div>
+      </div>
+
+      <div id="panel" role="tabpanel" class="mt-6" tabindex="0"><!-- filled by script --></div>
+      <noscript><p class="mt-6">Please enable JavaScript to see the menu, or WhatsApp us on +91 91687 87911.</p></noscript>
+    </section>
+
+    <!-- Story -->
+    <section id="story" class="mt-16 md:mt-24 bg-forest text-cream">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24 grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+        <div class="reveal order-2 md:order-1 grid grid-cols-2 gap-3">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=70" alt="Two cups of coffee on a cafe table" loading="lazy" class="rounded-2xl aspect-[3/4] object-cover w-full">
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=70" alt="A chocolate cake with ganache drip" loading="lazy" class="rounded-2xl aspect-[3/4] object-cover w-full mt-8">
+        </div>
+        <div class="reveal order-1 md:order-2">
+          <p class="text-sm font-semibold tracking-[.18em] uppercase text-[#F0B79B]">Our story</p>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-semibold">A small kitchen run by Mr. &amp; Mrs. Santosh Chavan</h2>
+          <div class="mt-5 space-y-4 text-[17px] leading-relaxed text-cream/85">
+            <p>Ganesha's is a husband-and-wife place. Santosh and Sneha run it together and cook the way they would at home:
+              Parsi dhansak and salli boti, Goan xacuti and vindaloo, cakes baked to order, and an all-day breakfast for
+              hungry walkers.</p>
+            <p>Portions are generous, prices are written plainly on the menu, and the cafe sits just off the busy street,
+              so it stays calm even on a full weekend in Matheran.</p>
+          </div>
+          <ul class="mt-7 grid sm:grid-cols-3 gap-3 text-sm">
+            <li class="rounded-xl bg-cream/10 px-4 py-3"><strong class="block font-serif text-lg">Home-style</strong>Cooked fresh, to order</li>
+            <li class="rounded-xl bg-cream/10 px-4 py-3"><strong class="block font-serif text-lg">Generous</strong>Plates meant to fill you</li>
+            <li class="rounded-xl bg-cream/10 px-4 py-3"><strong class="block font-serif text-lg">Peaceful</strong>Away from the market rush</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews: placeholders until real Google reviews are pasted in word-for-word, with names -->
+    <section id="reviews" class="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24">
+      <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="text-sm font-semibold tracking-[.18em] uppercase text-spice-deep">Guest reviews</p>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-semibold text-forest-deep">What our guests say</h2>
+        </div>
+        <a id="reviewsLink" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-2 font-semibold text-forest underline underline-offset-4">Read our reviews on Google →</a>
+      </div>
+      <div id="reviewGrid" class="mt-8 grid md:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- Visit + pre-order -->
+    <section id="visit" class="scroll-mt-20 bg-oat">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24 grid lg:grid-cols-2 gap-10 lg:gap-14">
+        <div class="reveal">
+          <p class="text-sm font-semibold tracking-[.18em] uppercase text-spice-deep">Visit us</p>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-semibold text-forest-deep">Find us on MG Road</h2>
+          <div class="mt-6 rounded-2xl overflow-hidden border border-ink/10 bg-cream shadow-sm">
+            <iframe title="Map: Ganesha's Refreshment, Matheran" id="mapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                    class="w-full h-64 sm:h-72 block" src="about:blank"></iframe>
+            <div class="p-5 grid sm:grid-cols-2 gap-5 text-[15px]">
+              <div>
+                <h3 class="font-sans text-xs font-bold tracking-[.15em] uppercase text-ink/60">Address</h3>
+                <p class="mt-1">MG Road, Katwan,<br>Matheran, Maharashtra 410102</p>
+                <p class="mt-1 text-sm text-ink/70">3–4 minutes' walk from the main market. Matheran is vehicle-free, so come on foot.</p>
+              </div>
+              <div>
+                <h3 class="font-sans text-xs font-bold tracking-[.15em] uppercase text-ink/60">Hours</h3>
+                <p class="mt-1">Open daily<br><strong>9:00 AM – 10:00 PM</strong></p>
+                <p class="mt-3"><a href="tel:+919168787911" class="font-semibold text-forest underline underline-offset-2">+91 91687 87911</a></p>
+              </div>
+            </div>
+            <div class="px-5 pb-5 flex flex-wrap gap-3">
+              <a id="directionsLink" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full bg-forest text-cream px-5 py-2.5 text-sm font-semibold hover:bg-forest-deep">Get directions</a>
+              <a href="tel:+919168787911" class="inline-flex items-center gap-2 rounded-full border border-forest text-forest px-5 py-2.5 text-sm font-semibold hover:bg-forest hover:text-cream">Call now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <p class="text-sm font-semibold tracking-[.18em] uppercase text-spice-deep">Pre-order</p>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-semibold text-forest-deep">Tell us what to cook</h2>
+          <p class="mt-3 text-ink/75">Fill this in and WhatsApp opens with your order ready to send. We'll reply to confirm.</p>
+          <form id="orderForm" class="mt-6 rounded-2xl bg-cream border border-ink/10 p-5 sm:p-6 shadow-sm space-y-4" novalidate>
+            <div>
+              <label for="f-name" class="block text-sm font-semibold">Your name</label>
+              <input id="f-name" name="name" required autocomplete="name" class="mt-1.5 w-full rounded-xl border border-ink/20 bg-white px-4 py-3 text-base focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/25">
+            </div>
+            <fieldset>
+              <legend class="block text-sm font-semibold">Meal type</legend>
+              <div class="mt-1.5 grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <label class="cursor-pointer"><input type="radio" name="meal" value="Snacks" class="peer sr-only" checked><span class="block text-center rounded-xl border border-ink/20 bg-white px-3 py-2.5 text-sm font-medium peer-checked:bg-forest peer-checked:text-cream peer-checked:border-forest peer-focus-visible:ring-2 peer-focus-visible:ring-spice-deep">Snacks</span></label>
+                <label class="cursor-pointer"><input type="radio" name="meal" value="Lunch" class="peer sr-only"><span class="block text-center rounded-xl border border-ink/20 bg-white px-3 py-2.5 text-sm font-medium peer-checked:bg-forest peer-checked:text-cream peer-checked:border-forest peer-focus-visible:ring-2 peer-focus-visible:ring-spice-deep">Lunch</span></label>
+                <label class="cursor-pointer"><input type="radio" name="meal" value="Dinner" class="peer sr-only"><span class="block text-center rounded-xl border border-ink/20 bg-white px-3 py-2.5 text-sm font-medium peer-checked:bg-forest peer-checked:text-cream peer-checked:border-forest peer-focus-visible:ring-2 peer-focus-visible:ring-spice-deep">Dinner</span></label>
+                <label class="cursor-pointer"><input type="radio" name="meal" value="Whole Cake" class="peer sr-only"><span class="block text-center rounded-xl border border-ink/20 bg-white px-3 py-2.5 text-sm font-medium peer-checked:bg-forest peer-checked:text-cream peer-checked:border-forest peer-focus-visible:ring-2 peer-focus-visible:ring-spice-deep">Whole Cake</span></label>
+              </div>
+            </fieldset>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="f-date" class="block text-sm font-semibold">Date</label>
+                <input id="f-date" name="date" type="date" required class="mt-1.5 w-full rounded-xl border border-ink/20 bg-white px-3 py-3 text-base focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/25">
+              </div>
+              <div>
+                <label for="f-time" class="block text-sm font-semibold">Preferred time</label>
+                <input id="f-time" name="time" type="time" min="09:00" max="22:00" required class="mt-1.5 w-full rounded-xl border border-ink/20 bg-white px-3 py-3 text-base focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/25">
+              </div>
+            </div>
+            <div>
+              <label for="f-msg" class="block text-sm font-semibold">Your order / message</label>
+              <textarea id="f-msg" name="message" rows="3" placeholder="e.g. 2 Chicken Dhansak, 1 Veg Thali, for 3 people" class="mt-1.5 w-full rounded-xl border border-ink/20 bg-white px-4 py-3 text-base focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/25"></textarea>
+            </div>
+            <p id="formError" class="hidden text-sm font-medium text-spice-deep" role="alert"></p>
+            <button type="submit" class="w-full inline-flex justify-center items-center gap-2 rounded-full bg-forest text-cream px-6 py-3.5 font-semibold hover:bg-forest-deep">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>
+              Send pre-order on WhatsApp
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-forest-deep text-cream/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 pb-24 md:pb-10 flex flex-col md:flex-row gap-6 md:items-center justify-between text-sm">
+      <div>
+        <p class="font-serif italic text-2xl text-cream">Ganesha's Refreshment</p>
+        <p class="mt-1">Parsi, Goan &amp; Continental food · Homemade cakes</p>
+      </div>
+      <div class="md:text-right leading-relaxed">
+        <p>MG Road, Katwan, Matheran, Maharashtra 410102</p>
+        <p><a href="tel:+919168787911" class="hover:text-cream underline underline-offset-2">+91 91687 87911</a> · Open daily 9 AM – 10 PM</p>
+        <p><a id="igLink" href="#" target="_blank" rel="noopener" class="hover:text-cream underline underline-offset-2">Instagram</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp button (mobile) -->
+  <a data-wa="Hi Ganesha's Refreshment! I'd like to place an order." href="#" target="_blank" rel="noopener" aria-label="Order on WhatsApp"
+     class="md:hidden fixed right-4 bottom-4 z-50 w-14 h-14 rounded-full bg-[#25D366] text-white grid place-items-center shadow-lg shadow-ink/30">
+    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>
+  </a>
+
+  <svg width="0" height="0" class="absolute" aria-hidden="true">
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.43-9.43a9.37 9.37 0 0 1 6.67 2.77 9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.23 9.42-9.44 9.42m8.03-17.45A11.27 11.27 0 0 0 12.05.72C5.8.72.7 5.8.7 12.07c0 2 .52 3.95 1.52 5.67L.6 23.65l6.04-1.58a11.3 11.3 0 0 0 5.41 1.38h.01c6.26 0 11.35-5.09 11.35-11.35 0-3.03-1.18-5.88-3.33-8.03"/></symbol>
+  </svg>
+
+<script>
+/* ---------- Business details (edit here) ---------- */
+const SITE = {
+  name: "Ganesha's Refreshment",
+  whatsapp: '919168787911',                   // from the menu cards and shop banner
+  instagram: 'https://www.instagram.com/ganesha_refreshment/', // handle printed on the drinks menu card (partly covered in the photo): confirm
+  mapsQuery: "Ganesha's Refreshment, MG Road, Matheran 410102", // TODO: swap for the exact Google Maps link once the owners share it
+  // TODO: only set this once checked on the Google listing, e.g. { stars: '4.8', count: '220+' }
+  rating: null,
+  // Real Google reviews only, pasted word-for-word with the reviewer's name, e.g.
+  // { name: 'Reviewer name', text: 'exact review text', stars: 5 }
+  reviews: [],
+};
+
+const img = (id, w = 900) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=70`; // free Unsplash photos, placeholders
+
+/* ---------- Menu: transcribed from the cafe's own menu cards (Google Maps photos) ---------- */
+const TABS = {
+  breakfast: {
+    title: 'All-Day Snacks & Breakfast',
+    blurb: 'No booking needed: walk in from 9 AM for eggs, parathas, pancakes, Maggi and something hot or cold to drink.',
+    photo: { src: img('1525351484163-7529414344d8'), alt: 'A fried egg on toast with herbs' },
+    wa: "Hi! I'd like to order from your All-Day Breakfast menu: ",
+    picks: [
+      { name: 'Spanish Omelette', price: '200', desc: 'Fluffy omelette loaded with vegetables', tag: 'House pick' },
+      { name: 'Akuri (Parsi Bhurjee)', price: '180', desc: 'Soft, spiced Parsi-style scrambled eggs' },
+      { name: 'Cheese Aloo Paratha', price: '180', desc: 'Stuffed potato paratha with melting cheese' },
+      { name: 'Chocolate French Toast', price: '160', desc: 'Thick bread, golden and sweet' },
+      { name: 'Chocolate Pancake', price: '250', desc: 'A stack for the sweet tooth' },
+      { name: 'Coffee', price: '50', desc: 'Hot coffee, or Cold Coffee for ₹100' },
+    ],
+    full: [
+      ['Hot & Cold', [['Tea',30],['Coffee',50],['Milk',50],['Cold Coffee',100],['Hot Chocolate',100],['Lemon Tea',50],['Chocolate Coffee',100],['Chaas',30]]],
+      ['Eggs', [['Sunny Side Up',100],['Cheese Sunny Side Up',120],['Masala Omelette',120],['Cheese Omelette',150],['Spanish Omelette',200],['Omelette Spinach & Mushroom',250],['Western Omelette',280],['Bhurjee Pav',120],['Cheese Bhurjee Pav',160],['Akuri (Parsi Bhurjee)',180],['Scrambled with Toast',180],['Cheese Scrambled with Toast',200],['Egg White Omelette',150]]],
+      ['Breads', [['Bread Butter',60],['Toast Bread Butter',80],['Jam Bread',60],['Plain Cheese Sandwich',80],['Cheese Toast Bread',100],['Veg Sandwich',80],['Cheese Veg Sandwich',120],['Veg Toast',100],['Cheese Veg Toast',120],['Chocolate Sandwich',120],['Cheese Chocolate Sandwich',150],['French Toast',150],['Cheese French Toast',180],['Chocolate French Toast',160],['Cheese Chocolate French Toast',200],['Spinach Mushroom Toast',200],['Cheese Spinach Mushroom Toast',230]]],
+      ['Parathas', [['Aloo Paratha (2)',150],['Cheese Aloo Paratha',180],['Cheese Onion Paratha',180],['Paneer Paratha',160],['Cheese Paneer Paratha',200],['Egg Paratha',150],['Cheese Egg Paratha',180]]],
+      ['Maggi', [['Plain Maggi',50],['Masala Maggi',80],['Plain Cheese Maggi',100],['Cheese Masala Maggi',120],['Omelette Maggi',100],['Cheese Omelette Maggi',130],['Schezwan Maggi',100],['Cheese Schezwan Maggi',120]]],
+      ['Pancakes', [['Pancake with Honey',180],['Pancake with Caramel',250],['Chocolate Pancake',250],['Banana Pancake',250]]],
+      ['Smoothies', [['Chocolate',120],['Mango',120],['Pineapple',120],['Strawberry',120],['Blueberry',120]]],
+      ['Coolers', [['Lemon Juice',40],['Kokam Juice',50],['Kokam Mojito',100],['Fresh Lime Soda',60],['Mint Lime Fizz',60],['Sprite Mojito',80]]],
+    ],
+  },
+  mains: {
+    title: 'Signature Mains',
+    note: 'Pre-order recommended: message us a few hours or a day ahead so we can cook it fresh.',
+    blurb: 'Parsi and Goan home cooking for lunch and dinner, plus thalis, biryani by the kilo and simple veg curries.',
+    photo: { src: img('1585937421612-70a008356fbe'), alt: 'Pots of Indian curry with rice' },
+    wa: "Hi! I'd like to pre-order lunch/dinner: ",
+    picks: [
+      { name: 'Chicken / Mutton Dhansak', price: '500 / 600', desc: 'The Parsi classic: meat simmered in lentils and vegetables', tag: 'Pre-order' },
+      { name: 'White Pepper Chicken Brun', price: '450', desc: 'Peppery chicken with crusty brun pav', tag: 'Pre-order' },
+      { name: 'Chicken / Mutton Pulav with Dal', price: '400 / 500', desc: 'Fragrant Parsi pulav served with dal' },
+      { name: 'Salli Boti with Brun Pav', price: '500', desc: 'Sweet-sour mutton topped with crisp potato straws' },
+      { name: 'Chicken Xacuti', price: '400', desc: 'Goan roasted-coconut curry' },
+      { name: 'Chicken Cutlets (6 pcs)', price: '380', desc: 'Crumbed Parsi-style cutlets' },
+    ],
+    full: [
+      ['Thalis', [['Veg Thali',200],['Chicken Thali',280],['Mutton Thali',380],['Fish Thali',400]]],
+      ['Parsi Cuisine', [['Chicken / Mutton Dhansak','500 / 600'],['Veg Dhansak',350],['Chicken / Mutton Pulav with Dal','400 / 500'],['Chicken / Mutton Stew with Brown Rice','500 / 600'],['Salli Boti with Brun Pav',500],['Mutton Kheema Pav',250],['Mutton Paya Pav',550],['Baked Potato with Chicken & Cheese',600],["Shepherd's Pie",650],['White Pepper Chicken Brun',450]]],
+      ['Poultry & Mutton', [['Chicken Masala (6 pcs)',350],['Mutton Masala',450],['Chicken Vindaloo',400],['Mutton Vindaloo',450],['Chicken Xacuti',400],['Mutton Xacuti',500],['Chicken Malwani',380],['Chicken Goan',400],['Mutton Goan',450],['Egg Masala',250]]],
+      ['Appetizers', [['Murg Musallam (½ kg)',750],['Chicken Cutlets (6 pcs)',380],['Mutton Cutlets (6 pcs)',450],['Chicken Pattice (6 pcs)',380],['Mutton Pattice (6 pcs)',450],['Mutton Chops (6 pcs)',600],['Mutton Crumb Chops (6 pcs)',600],['Roasted Chicken (½ kg)',750],['Chicken Sukka',380],['Chicken Farcha (8 pcs)',600],['Shammi Kabab (6 pcs)',450]]],
+      ['Veg Treat', [['Green Salad',100],['Aloo Mattar',180],['Bhindi Masala',200],['Veg Korma',280],['Dal Fry',150],['Paneer Tikka Masala',350],['Baingan Masala',200],['Solkadi',50]]],
+      ['Biryani (1 kg)', [['Veg Biryani',1400],['Chicken Biryani',1500],['Mutton Biryani',1800]]],
+      ['Rice & Extras', [['Steam Rice',100],['Jeera Rice',120],['Chapati / Bhakri','15 / 30'],['Dal / Rice / Bhaji',40],['Gravy',80],['Boiled Egg',20],['Papad','10 / 15']]],
+    ],
+  },
+  cakes: {
+    title: 'Homemade Bakery & Desserts',
+    note: 'Ganesha\u2019s Cakes: birthday, anniversary, engagement, wedding and photo cakes. Order ½ kg or more on WhatsApp.',
+    blurb: 'Our cakes are baked to order. Pick a flavour below and tell us the date, size and message for the top.',
+    photo: { src: img('1578985545062-69928b1d9587'), alt: 'A chocolate cake with ganache drip and chocolate swirls' },
+    wa: "Hi! I'd like to order a cake: ",
+    picks: [
+      { name: 'Dutch Truffle', price: '600', desc: 'Rich dark chocolate truffle · ½ kg', tag: 'Chocolate' },
+      { name: 'Rasmalai Cake', price: '700', desc: 'Saffron, cardamom and rasmalai · ½ kg' },
+      { name: 'Red Velvet Truffle', price: '700', desc: 'Soft red velvet layers · ½ kg' },
+      { name: 'Whole Mango Cake', price: '700', desc: 'Loaded with mango · ½ kg' },
+      { name: 'Bread Pudding', price: '100', desc: 'Parsi-style, per piece' },
+      { name: 'Custard', price: '75', desc: 'Per piece' },
+    ],
+    full: [
+      ['Chocolate Cakes (½ kg)', [['Dutch Truffle',600],['Belgium Choc. Truffle',700],['Rasmalai Ganache Cake',700],['Blueberry Ganache Cake',800],['Caramel Coffee Ganache Cake',800],['Chocolate Hazelnut Truffle',900],['Chocolate Almond Truffle',800],['Chocolate Walnut Truffle',900],['Chocolate Dry Fruit Truffle',1000],['Black Forest Cake',500],['Oreo Chocolate Cake',550],['Mocha (Coffee) Cake',500],['Chocolate Mousse Cake',550],['Chocolate Strawberry',500],['Chocolate Mango',500],['White Forest Cake',750],['Red Velvet Truffle',700],['Red Velvet Cheese Cake',800],['Butterscotch Truffle',650],['Chocolate Raspberry Cake',900]]],
+      ['Vanilla Cakes (½ kg)', [['Pineapple Cake',450],['Strawberry Cake',450],['Very Berry Cake',500],['Blueberry Cake',550],['Mango Cake',500],['Whole Mango Cake',700],['Fresh Fruit Cake',600],['Caramel Butterscotch Cake',650],['Caramel Coffee Cake',600],['Cotton Candy Cake',600],['Rasmalai Cake',700],['Rabdi Cake',700],['Rose Falooda Cake',600]]],
+      ['Desserts', [['Custard (1 piece)',75],['Bread Pudding (1 piece)',100]]],
+    ],
+  },
+};
+
+/* ---------- Helpers ---------- */
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const waLink = text => `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
+const rupees = p => String(p).split(' / ').map(x => '₹' + x).join(' / ');
+const waIcon = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>';
+
+document.querySelectorAll('[data-wa]').forEach(a => a.href = waLink(a.dataset.wa));
+const mapsSearch = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(SITE.mapsQuery);
+$('#directionsLink').href = mapsSearch;
+$('#reviewsLink').href = mapsSearch;
+$('#igLink').href = SITE.instagram;
+$('#mapFrame').src = 'https://www.google.com/maps?q=' + encodeURIComponent(SITE.mapsQuery) + '&output=embed';
+
+if (SITE.rating) {
+  const b = $('#ratingBadge');
+  b.textContent = `${SITE.rating.stars}★ (${SITE.rating.count} Google reviews) •`;
+  b.hidden = false;
+}
+
+/* ---------- Mobile drawer ---------- */
+const menuBtn = $('#menuBtn'), drawer = $('#drawer');
+const setDrawer = open => { drawer.classList.toggle('hidden', !open); menuBtn.setAttribute('aria-expanded', open); };
+menuBtn.addEventListener('click', () => setDrawer(drawer.classList.contains('hidden')));
+drawer.addEventListener('click', e => { if (e.target.closest('a')) setDrawer(false); });
+
+/* ---------- Menu tabs ---------- */
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+function renderTab(id) {
+  const t = TABS[id];
+  tabs.forEach(b => { const on = b.dataset.id === id; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+  $('#panel').setAttribute('aria-labelledby', 'tab-' + id);
+  $('#panel').innerHTML = `
+    <div class="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-6 lg:gap-10">
+      <div>
+        <img src="${t.photo.src}" alt="${esc(t.photo.alt)}" class="w-full aspect-[16/10] sm:aspect-[4/3] object-cover rounded-3xl shadow-lg shadow-forest/10">
+        <p class="mt-4 text-[16px] leading-relaxed text-ink/80">${esc(t.blurb)}</p>
+        ${t.note ? `<p class="mt-3 rounded-xl bg-moss px-4 py-3 text-sm font-medium text-forest-deep">${esc(t.note)}</p>` : ''}
+      </div>
+      <div>
+        <ul class="grid sm:grid-cols-2 gap-3">
+          ${t.picks.map(p => `
+            <li class="rounded-2xl bg-white border border-ink/10 p-4 shadow-sm">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-semibold leading-snug text-forest-deep">${esc(p.name)}</h3>
+                <span class="shrink-0 font-semibold text-spice-deep">${rupees(p.price)}</span>
+              </div>
+              <p class="mt-1 text-sm text-ink/70">${esc(p.desc)}</p>
+              ${p.tag ? `<span class="mt-2 inline-block rounded-full bg-[#FBEDE4] text-spice-deep text-xs font-semibold px-2.5 py-1">${esc(p.tag)}</span>` : ''}
+            </li>`).join('')}
+        </ul>
+        <div class="mt-5 flex flex-wrap gap-3 items-center">
+          <a href="${waLink(t.wa)}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full bg-forest text-cream px-5 py-2.5 text-sm font-semibold hover:bg-forest-deep">${waIcon} Order via WhatsApp</a>
+          <span class="text-sm text-ink/60">Prices in ₹ as on the cafe's menu card</span>
+        </div>
+      </div>
+    </div>
+    <details class="group mt-8 rounded-2xl border border-ink/15 bg-white/60">
+      <summary class="cursor-pointer list-none flex items-center justify-between px-5 py-4 font-semibold text-forest-deep">
+        <span>See the full ${esc(t.title.toLowerCase())} menu</span>
+        <svg class="w-5 h-5 transition group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="px-5 pb-6 columns-1 md:columns-2 gap-10">
+        ${t.full.map(([group, items]) => `
+          <section class="break-inside-avoid pt-4">
+            <h4 class="font-serif text-lg font-semibold text-spice-deep border-b border-ink/10 pb-1 mb-2">${esc(group)}</h4>
+            <ul class="space-y-1.5 text-[15px]">
+              ${items.map(([n, p]) => `<li class="flex items-end"><span>${esc(n)}</span><span class="leader" aria-hidden="true"></span><span class="font-medium tabular-nums whitespace-nowrap">${rupees(p)}</span></li>`).join('')}
+            </ul>
+          </section>`).join('')}
+      </div>
+    </details>`;
+}
+tabs.forEach((b, i) => {
+  b.addEventListener('click', () => renderTab(b.dataset.id));
+  b.addEventListener('keydown', e => {
+    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!d) return;
+    const n = tabs[(i + d + tabs.length) % tabs.length];
+    n.focus(); renderTab(n.dataset.id);
+  });
+});
+document.querySelectorAll('a[data-tab]').forEach(a => a.addEventListener('click', () => renderTab(a.dataset.tab)));
+renderTab(location.hash === '#cakes' ? 'cakes' : 'breakfast');
+
+/* ---------- Reviews ---------- */
+const stars = n => '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n);
+$('#reviewGrid').innerHTML = SITE.reviews.length
+  ? SITE.reviews.map(r => `
+      <figure class="reveal rounded-2xl bg-white border border-ink/10 p-6 shadow-sm">
+        <div class="text-spice text-lg" aria-label="${r.stars} out of 5 stars">${stars(r.stars)}</div>
+        <blockquote class="mt-3 font-serif text-lg leading-snug">“${esc(r.text)}”</blockquote>
+        <figcaption class="mt-4 text-sm font-semibold text-ink/70">${esc(r.name)} · Google review</figcaption>
+      </figure>`).join('')
+  : [1, 2, 3].map(() => `
+      <figure class="reveal rounded-2xl border-2 border-dashed border-ink/15 p-6 text-ink/55">
+        <div class="text-lg tracking-wide" aria-hidden="true">☆☆☆☆☆</div>
+        <p class="mt-3 font-serif text-lg leading-snug">A real Google review goes here, word for word.</p>
+        <p class="mt-4 text-sm">Added with the guest's name once Santosh &amp; Sneha approve the site.</p>
+      </figure>`).join('');
+
+/* ---------- Pre-order form -> WhatsApp ---------- */
+const form = $('#orderForm'), err = $('#formError');
+const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+$('#f-date').min = today.toISOString().slice(0, 10);
+const hints = {
+  Snacks: 'e.g. 2 Spanish Omelettes, 2 Coffees',
+  Lunch: 'e.g. 2 Chicken Dhansak, 1 Veg Thali, for 3 people',
+  Dinner: 'e.g. 1 Salli Boti with Brun Pav, 1 Mutton Pulav with Dal',
+  'Whole Cake': 'e.g. Dutch Truffle, 1 kg, "Happy Birthday Riya"',
+};
+form.addEventListener('change', e => { if (e.target.name === 'meal') $('#f-msg').placeholder = hints[e.target.value]; });
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(form));
+  const missing = [!d.name.trim() && 'your name', !d.date && 'a date', !d.time && 'a time'].filter(Boolean);
+  if (missing.length) {
+    err.textContent = 'Please add ' + missing.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.';
+    err.classList.remove('hidden');
+    return;
+  }
+  err.classList.add('hidden');
+  const when = new Date(`${d.date}T${d.time}`).toLocaleString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+  const text = [
+    `Hi ${SITE.name}! I'd like to pre-order.`,
+    `Name: ${d.name.trim()}`,
+    `For: ${d.meal}`,
+    `When: ${when}`,
+    d.message.trim() && `Order: ${d.message.trim()}`,
+  ].filter(Boolean).join('\n');
+  window.open(waLink(text), '_blank', 'noopener');
+});
+
+/* ---------- Fade-in on scroll ---------- */
+const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
