@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu · Ganesha's Refreshment, Matheran</title>
+  <meta name="description" content="Full menu of Ganesha's Refreshment, Matheran: all-day breakfast, Parsi and Goan mains, cakes and drinks.">
+  <!-- Concept preview: keep noindex until the owners approve the site -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#2D4A3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Lora:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --color-cream: #FAF6F0;
+      --color-oat: #F1E9DC;
+      --color-forest: #2D4A3E;
+      --color-forest-deep: #1F362D;
+      --color-moss: #DCE5D7;
+      --color-spice: #C4623D;
+      --color-spice-deep: #A64B2B;
+      --color-ink: #2B2118;
+      --font-serif: "Lora", Georgia, serif;
+      --font-sans: "DM Sans", system-ui, sans-serif;
+    }
+    @layer base {
+      body { @apply bg-cream text-ink font-sans antialiased overflow-x-clip; }
+      :focus-visible { @apply outline-2 outline-offset-2 outline-spice-deep; }
+    }
+    html { scroll-padding-top: 9.5rem; }
+    .leader { flex: 1; border-bottom: 1px dotted color-mix(in srgb, var(--color-ink) 30%, transparent); margin: 0 .5rem .3rem; min-width: 1rem; }
+    .chip[aria-current="true"] { @apply bg-forest text-cream border-forest; }
+  </style>
+</head>
+<body>
+  <div class="bg-ink text-cream/90 text-[12px] text-center px-4 py-1.5 leading-snug">
+    Concept preview · menu from the cafe's own menu cards · prices may have changed
+  </div>
+
+  <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur border-b border-ink/10">
+    <div class="max-w-3xl mx-auto px-4 pt-3 pb-2">
+      <div class="flex items-center justify-between gap-3">
+        <a href="./" class="leading-tight">
+          <span class="font-serif italic font-semibold text-[1.35rem] text-forest">Ganesha's</span>
+          <span class="block text-[10px] tracking-[.2em] uppercase text-ink/65">Refreshment · Menu</span>
+        </a>
+        <a id="waTop" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 rounded-full bg-forest text-cream px-3.5 py-2 text-sm font-semibold">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Order
+        </a>
+      </div>
+      <label class="relative block mt-3">
+        <span class="sr-only">Search the menu</span>
+        <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-ink/45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search: omelette, dhansak, truffle…" autocomplete="off"
+               class="w-full rounded-full border border-ink/15 bg-white pl-10 pr-4 py-2.5 text-base focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/25">
+      </label>
+      <nav id="chips" class="mt-2.5 -mx-4 px-4 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]" aria-label="Menu sections"></nav>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 pb-28">
+    <div id="menu"></div>
+    <p id="empty" class="hidden py-16 text-center text-ink/60">No dishes match that. Try another word, or ask us at the counter.</p>
+  </main>
+
+  <footer class="bg-forest-deep text-cream/80 text-sm">
+    <div class="max-w-3xl mx-auto px-4 py-8 pb-24 space-y-1">
+      <p class="font-serif italic text-xl text-cream">Ganesha's Refreshment</p>
+      <p>Open daily 9 AM – 10 PM · <a href="tel:+919168787911" class="underline underline-offset-2">+91 91687 87911</a></p>
+      <p>Prices in ₹. Please tell us about any allergies.</p>
+      <p><a href="./" class="underline underline-offset-2">About us, location &amp; pre-orders →</a></p>
+    </div>
+  </footer>
+
+  <a id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Order on WhatsApp"
+     class="fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 rounded-full bg-[#25D366] text-white pl-4 pr-5 py-3.5 font-semibold shadow-lg shadow-ink/30">
+    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp
+  </a>
+
+  <svg width="0" height="0" class="absolute" aria-hidden="true">
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.43-9.43a9.37 9.37 0 0 1 6.67 2.77 9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.23 9.42-9.44 9.42m8.03-17.45A11.27 11.27 0 0 0 12.05.72C5.8.72.7 5.8.7 12.07c0 2 .52 3.95 1.52 5.67L.6 23.65l6.04-1.58a11.3 11.3 0 0 0 5.41 1.38h.01c6.26 0 11.35-5.09 11.35-11.35 0-3.03-1.18-5.88-3.33-8.03"/></symbol>
+  </svg>
+
+<script src="assets/menu-data.js"></script>
+<script>
+const WHATSAPP = '919168787911';
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const rupees = p => String(p).split(' / ').map(x => '₹' + x).join(' / ');
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const wa = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+$('#waTop').href = $('#waFloat').href = wa("Hi Ganesha's Refreshment! I'd like to order: ");
+
+const SECTIONS = [
+  ['breakfast', 'All-day breakfast', 'Walk in from 9 AM, no booking needed.'],
+  ['mains', 'Lunch & dinner', 'Most mains are cooked fresh on order: please pre-order on WhatsApp a few hours or a day ahead.'],
+  ['cakes', 'Cakes & desserts', 'Cakes are ½ kg unless noted. Birthday, anniversary, wedding and photo cakes on order.'],
+];
+
+// Chips: one per menu group, grouped by section
+$('#chips').innerHTML = SECTIONS.flatMap(([id]) => TABS[id].full.map(([g]) =>
+  `<a href="#${slug(g)}" class="chip shrink-0 rounded-full border border-ink/15 bg-white px-3.5 py-1.5 text-sm font-medium whitespace-nowrap" data-g="${slug(g)}">${esc(g)}</a>`)).join('');
+
+$('#menu').innerHTML = SECTIONS.map(([id, title, note]) => `
+  <section class="pt-7" data-section>
+    <h2 class="font-serif text-[1.65rem] font-semibold text-forest-deep">${esc(title)}</h2>
+    <p class="mt-1 rounded-xl ${id === 'mains' ? 'bg-[#FBEDE4] text-spice-deep' : 'bg-moss text-forest-deep'} px-3.5 py-2.5 text-sm font-medium">${esc(note)}</p>
+    ${TABS[id].full.map(([g, items]) => `
+      <div id="${slug(g)}" class="pt-6" data-group>
+        <h3 class="font-serif text-lg font-semibold text-spice-deep border-b border-ink/10 pb-1 mb-2">${esc(g)}</h3>
+        <ul class="space-y-2 text-[15.5px]">
+          ${items.map(([n, p]) => `<li class="flex items-end" data-name="${esc(n.toLowerCase())}"><span>${esc(n)}</span><span class="leader" aria-hidden="true"></span><span class="font-semibold tabular-nums whitespace-nowrap">${rupees(p)}</span></li>`).join('')}
+        </ul>
+      </div>`).join('')}
+  </section>`).join('');
+
+// Search: every word must match
+$('#q').addEventListener('input', e => {
+  const words = e.target.value.toLowerCase().split(/\s+/).filter(Boolean);
+  let any = false;
+  document.querySelectorAll('[data-group]').forEach(g => {
+    let n = 0;
+    g.querySelectorAll('li').forEach(li => { const ok = words.every(w => li.dataset.name.includes(w)); li.hidden = !ok; n += ok; });
+    g.hidden = !n; any ||= n > 0;
+  });
+  document.querySelectorAll('[data-section]').forEach(s => s.hidden = !s.querySelector('[data-group]:not([hidden])'));
+  $('#empty').classList.toggle('hidden', any);
+});
+
+// Highlight the chip for the group in view
+const chips = [...document.querySelectorAll('.chip')];
+const io = new IntersectionObserver(es => es.forEach(x => {
+  if (!x.isIntersecting) return;
+  chips.forEach(c => c.setAttribute('aria-current', c.dataset.g === x.target.id));
+  const c = chips.find(c => c.dataset.g === x.target.id);
+  c && c.scrollIntoView({ inline: 'center', block: 'nearest' });
+}), { rootMargin: '-40% 0px -55% 0px' });
+document.querySelectorAll('[data-group]').forEach(g => io.observe(g));
+</script>
+</body>
+</html>
